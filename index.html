@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Shop Website</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css?authuser=0"></script>
+</head>
+<header>
+<body class="bg-gray-100 text-gray-800">
+  <nav class="bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="#e-shop" class="text-2xl font-bold text-blue-600">E-Shop</a>
+          <a href="#home" class="flex items-center space-x-1 hover:text-blue-500"><span>Home</span></a>
+          <a href="#audio" class="flex items-center space-x-1 hover:text-blue-500"><span>Listen Audio</span></a>
+          <a href="#search" class="flex items-center space-x-1 hover:text-blue-500"><span>Search</span></a>
+          <a href="#contact" class="flex items-center space-x-1 hover:text-blue-500"><span>Contact</span></a>
+    </div>
+    </div>
+<body>
+  
+  <section id="e-shop" class="bg-cover bg-center h-screen text-white flex items-center justify-center" style= "background-image: url('image.jpg');">
+    <div class="text-center bg-black p-8 rounded">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4">E-Shop</h1>
+      <p class="text-lg mb-6">We are a professional e-commerce platform</p>
+    </div>
+  </section>
+
+    <section id="home" class="max-w-4xl mx-auto my-12 px-4">
+    <h2 class="text-2xl font-bold mb-4">Home</h2>
+    <video controls class="w-full rounded">
+      <source src="Set1_Video.mp4" type="video/mp4">
+      <track src="e-shop.vtt" type="subtitles" srclang="en" label="English" default>
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <section id="audio">
+    <h2 class="text-2xl font-bold mb-4">Audio Clip</h2>
+    <audio controls class="w-full rounded">
+    <source src="Set1_Audio.mp3" type="audio/mp3">
+    </audio>    
+  </section>
+
+    <section>
+        <h3 class="text-2xl font-bold mb-4">Fill the Form</h3>
+    <form>
+    <label class="mb-2 font-semibold" for="username">Name:</label>
+    <input type="text" id="username" name="username" class="w-full p-2 border rounded" required>
+    <label class="mt-4 mb-2 font-semibold" for="email">Email:</label>
+    <input type="email" id="email" name="email" class="w-full p-2 border rounded" required>
+    <label class="mt-4 mb-2 font-semibold" for="product">Product of Interest:</label>
+    <input type="text" id="product" name="product" class="w-full p-2 border rounded" required>
+    <button type="submit" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:text-blue-500">Submit</button>
+    </form>
+    </section>
+
+  <section id="search" class="p-4">
+    <h4 class="text-2xl font-bold mb-4">Search for products</h4>
+    <input type="text" id="searchBox" placeholder="Search Products..." class="w-full p-2 border rounded" />
+  </section>
+
+  <main id="productContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4"></main>
+    <section class="mt-8">
+      <h5  class="text-2xl font-bold mb-4">Address for Delivery</h5>
+      <p>Latitude: <span id="lat"></span></p>
+      <p>Longitude: <span id="lon"></span></p>
+      <p>TimeStamp: <span id="timestamp"></span></p>
+      <div id="error" class="text-red-600 font-semibold"></div>
+    </section>
+
+
+    <section class="mt-8">
+      <h6 class="text-lg font-semibold">Save User Preferences</h6>
+      <button onclick="savePreferences()" class="bg-blue-500 text-white px-4 rounded">Add to Cart</button>
+      <button onclick="saveSessionData()" class="bg-green-500 text-white px-4 rounded">Add Address</button>
+      <button onclick="retrieveData()" class="bg-gray-700 text-white px-4 rounded">Retrieve Data</button>
+      <p id="output" class="mt-3 bg-white border p-3"></p>
+    </section>
+  <footer id="contact" class="bg-blue-600 text-white text-center p-4">
+  2025 E-Shop. All rights reserved.
+  </footer>
+</html>
+
+<script>
+    let allProducts = [];
+    fetch('https://fakestoreapi.com/products')
+      .then(function(response) {
+        return response.json();
+      })
+      .then(function(data) {
+        allProducts = data;
+        showProducts(allProducts);
+      });
+
+    function showProducts(products) {
+      let container = document.getElementById('productContainer');
+      container.innerHTML = "";
+
+      for (let i = 0; i < products.length; i++) {
+        let p = products[i];
+
+        let productBox = document.createElement('div');
+        productBox.className = "bg-white p-4 shadow rounded";
+
+        let img = document.createElement('img');
+        img.src = p.image;
+        img.className = "h-32 mx-auto";
+
+        let title = document.createElement('h3');
+        title.className = "text-lg font-bold mt-2";
+        title.textContent = p.title;
+
+        let price = document.createElement('p');
+        price.className = "text-sm mt-1";
+        price.textContent = "$" + p.price;
+
+        productBox.appendChild(img);
+        productBox.appendChild(title);
+        productBox.appendChild(price);
+
+        container.appendChild(productBox);
+      }
+    }
+
+    document.getElementById('searchBox').addEventListener('input', function () {
+      let term = this.value.toLowerCase();
+      let filtered = allProducts.filter(function (p) {
+        return p.title.toLowerCase().includes(term);
+      });
+      showProducts(filtered);
+    });
+
+    localStorage.setItem("username", "Maniarasan");
+    sessionStorage.setItem("visited", "true");
+</script>
+
+  <script>
+
+    window.onload = function () {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(getPositions, showError);
+      } else {
+        console.log("Browser doesn't support Geolocation");
+      }
+    };
+
+    function getPositions(position) {
+      document.getElementById("lat").innerText = position.coords.latitude;
+      document.getElementById("lon").innerText = position.coords.longitude;
+      document.getElementById("timestamp").innerText = new Date(position.timestamp);
+    }
+
+    function showError(error) {
+      let msg = "";
+      switch (error.code) {
+        case error.PERMISSION_DENIED: msg = "User denied permission"; break;
+        case error.POSITION_UNAVAILABLE: msg = "Position unavailable"; break;
+        case error.TIMEOUT: msg = "Request timeout"; break;
+        case error.UNKNOWN_ERROR: msg = "Unknown error"; break;
+      }
+      displayError(msg);
+    }
+
+    function displayError(msg) {
+      document.getElementById("error").innerText = msg;
+    }
+    function savePreferences() {
+      localStorage.setItem("clothes", "shirt");
+      localStorage.setItem("appliances", "fridge");
+      document.getElementById("output").innerHTML = "Preferences saved to localStorage.";
+    }
+
+    function saveSessionData() {
+      sessionStorage.setItem("feedback", "good");
+      document.getElementById("output").innerHTML = "Data saved to sessionStorage.";
+    }
+
+    function retrieveData() {
+      const clothes = localStorage.getItem("clothes");
+      const appliances = localStorage.getItem("appliances");
+      const feedback = sessionStorage.getItem("feedback");
+
+      document.getElementById("output").innerHTML =
+        "Clothes: " + (clothes || "Not Set") + "<br>" +
+        "Appliances: " + (appliances || "Not Set") + "<br>" +
+        "Feedback: " + (feedback || "Not Set");
+    }
+  </script>
+</html>
